@@ -1,0 +1,172 @@
+<view class="container">
+  <view wx:if="{{!isLoggedIn}}" class="login-prompt card">
+    <view class="text-center">
+      <view class="avatar-placeholder bg-primary">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <view class="mt">
+        <text class="text-muted">登录后查看个人信息</text>
+      </view>
+      <view class="btn btn-primary mt" bindtap="onTapLogin">
+        立即登录
+      </view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="profile-header card">
+      <view class="flex">
+        <view class="avatar bg-primary">
+          <text class="avatar-icon">{{userInfo.nickname ? userInfo.nickname[0] : '👤'}}</text>
+        </view>
+        <view class="profile-info flex-1">
+          <view class="flex flex-between">
+            <text class="nickname">{{userInfo.nickname || '未设置昵称'}}</text>
+            <text class="edit-btn text-primary" bindtap="onToggleEdit" wx:if="{{!isEditMode}}">编辑</text>
+            <text class="edit-btn text-primary" bindtap="onToggleEdit" wx:else>取消</text>
+          </view>
+          <view class="mt-sm">
+            <text wx:if="{{userInfo.is_verified}}" class="tag tag-success">已认证</text>
+            <text wx:else class="tag tag-default">未认证</text>
+            <text class="text-muted ml-sm">{{userInfo.major?.name || '未设置专业'}}</text>
+          </view>
+          <view class="mt-sm">
+            <text class="text-muted">{{userInfo.grade?.name || '未设置年级'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-card card">
+      <view class="flex">
+        <view class="stat-item flex-1 text-center">
+          <text class="stat-value">{{stats.total_books}}</text>
+          <text class="stat-label text-muted">发布书籍</text>
+        </view>
+        <view class="stat-item flex-1 text-center">
+          <text class="stat-value">{{stats.completed_transactions}}</text>
+          <text class="stat-label text-muted">完成交易</text>
+        </view>
+        <view class="stat-item flex-1 text-center">
+          <text class="stat-value">{{stats.credit_score}}</text>
+          <text class="stat-label text-muted">信用分</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isEditMode}}" class="edit-section card">
+      <view class="section-header">
+        <text class="section-title">编辑资料</text>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">昵称</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入昵称" 
+          value="{{editData.nickname}}"
+          data-field="nickname"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">学号</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入学号" 
+          value="{{editData.student_id}}"
+          data-field="student_id"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">真实姓名</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入真实姓名" 
+          value="{{editData.real_name}}"
+          data-field="real_name"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">专业</view>
+        <picker 
+          mode="selector" 
+          range="{{majors}}" 
+          range-key="name"
+          bindchange="onMajorChange"
+        >
+          <view class="picker-value">
+            <text wx:for="{{majors}}" wx:key="id" wx:if="{{item.id == editData.major_id}}">
+              {{item.name}}
+            </text>
+            <text wx:if="{{!editData.major_id}}" class="text-muted">请选择专业</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">年级</view>
+        <picker 
+          mode="selector" 
+          range="{{grades}}" 
+          range-key="name"
+          bindchange="onGradeChange"
+        >
+          <view class="picker-value">
+            <text wx:for="{{grades}}" wx:key="id" wx:if="{{item.id == editData.grade_id}}">
+              {{item.name}}
+            </text>
+            <text wx:if="{{!editData.grade_id}}" class="text-muted">请选择年级</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="btn btn-primary btn-large mt" bindtap="onSaveProfile">
+        保存资料
+      </view>
+    </view>
+
+    <view wx:else class="menu-list card">
+      <view class="menu-item" bindtap="onTapMyBooks">
+        <view class="flex flex-between">
+          <view class="flex">
+            <text class="menu-icon">📚</text>
+            <text class="menu-text">我的书籍</text>
+          </view>
+          <text class="text-muted">></text>
+        </view>
+      </view>
+      
+      <view class="menu-item" bindtap="onTapMyTransactions">
+        <view class="flex flex-between">
+          <view class="flex">
+            <text class="menu-icon">💳</text>
+            <text class="menu-text">我的交易</text>
+          </view>
+          <text class="text-muted">></text>
+        </view>
+      </view>
+      
+      <view class="menu-item" bindtap="onTapMyLockers">
+        <view class="flex flex-between">
+          <view class="flex">
+            <text class="menu-icon">📦</text>
+            <text class="menu-text">快递柜使用</text>
+          </view>
+          <text class="text-muted">></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="logout-section card">
+      <view class="btn btn-outline btn-large" bindtap="onTapLogout">
+        退出登录
+      </view>
+    </view>
+  </view>
+</view>

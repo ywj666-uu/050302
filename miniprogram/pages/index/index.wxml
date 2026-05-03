@@ -1,0 +1,156 @@
+<view class="container">
+  <view class="search-bar card">
+    <view class="search-input-wrapper">
+      <icon type="search" size="18" color="#999" class="search-icon"/>
+      <input 
+        class="search-input" 
+        placeholder="搜索书籍、ISBN、作者..." 
+        confirm-type="search"
+        bindconfirm="onTapSearch"
+      />
+    </view>
+  </view>
+
+  <view wx:if="{{!isLoggedIn}}" class="login-prompt card">
+    <view class="text-center">
+      <text class="text-muted">登录后享受更多功能</text>
+      <view class="mt btn btn-primary btn-small" bindtap="onTapLogin">
+        立即登录
+      </view>
+    </view>
+  </view>
+
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots="{{true}}" 
+      autoplay="{{true}}" 
+      interval="{{3000}}" 
+      duration="{{500}}"
+    >
+      <swiper-item wx:for="{{bannerList}}" wx:key="id">
+        <view class="banner-item bg-primary">
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="quick-actions card">
+    <view class="flex flex-wrap">
+      <view class="action-item flex flex-column flex-center" bindtap="onTapUpload">
+        <view class="action-icon bg-primary">
+          <text class="icon-text">+</text>
+        </view>
+        <text class="action-text">发布书籍</text>
+      </view>
+      <view class="action-item flex flex-column flex-center" bindtap="onTapMyBooks">
+        <view class="action-icon bg-success">
+          <text class="icon-text">📚</text>
+        </view>
+        <text class="action-text">我的书籍</text>
+      </view>
+      <view class="action-item flex flex-column flex-center">
+        <view class="action-icon bg-warning">
+          <text class="icon-text">📦</text>
+        </view>
+        <text class="action-text">快递柜</text>
+      </view>
+      <view class="action-item flex flex-column flex-center">
+        <view class="action-icon bg-danger">
+          <text class="icon-text">💰</text>
+        </view>
+        <text class="action-text">我的交易</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isLoggedIn && loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:if="{{isLoggedIn && !loading}}">
+    <view wx:if="{{courseBooks.length > 0}}" class="section card">
+      <view class="flex flex-between">
+        <text class="section-title">📖 您的课程教材</text>
+        <text class="text-primary" bindtap="onTapCourseBooks">查看更多</text>
+      </view>
+      <view class="book-grid mt">
+        <view 
+          class="book-item" 
+          wx:for="{{courseBooks}}" 
+          wx:key="book.id"
+          bindtap="onTapBook"
+          data-id="{{item.book.id}}"
+        >
+          <view class="book-cover bg-primary">
+            <text class="book-cover-text">{{item.book.title}}</text>
+          </view>
+          <view class="book-info">
+            <text class="book-title">{{item.book.title}}</text>
+            <text class="book-author text-muted">{{item.book.author}}</text>
+            <view class="flex flex-between mt-sm">
+              <text class="price">{{item.book.suggested_price}}</text>
+              <view wx:if="{{item.is_required}}" class="tag tag-danger">必修</view>
+              <view wx:else class="tag tag-default">选修</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{recommendations.length > 0}}" class="section card">
+      <view class="flex flex-between">
+        <text class="section-title">✨ 为您推荐</text>
+        <text class="text-primary">查看更多</text>
+      </view>
+      <view class="book-list mt">
+        <view 
+          class="book-list-item" 
+          wx:for="{{recommendations}}" 
+          wx:key="book.id"
+          bindtap="onTapBook"
+          data-id="{{item.book.id}}"
+        >
+          <view class="book-cover-small bg-primary">
+            <text class="book-cover-text-small">{{item.book.title}}</text>
+          </view>
+          <view class="book-info-small flex-1">
+            <text class="book-title">{{item.book.title}}</text>
+            <text class="book-desc text-muted">{{item.reason}}</text>
+            <view class="flex flex-between mt-sm">
+              <text class="price">{{item.book.suggested_price}}</text>
+              <text class="original-price">{{item.book.original_price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{popularBooks.length > 0}}" class="section card">
+      <view class="flex flex-between">
+        <text class="section-title">🔥 热门书籍</text>
+        <text class="text-primary">查看更多</text>
+      </view>
+      <scroll-view class="horizontal-scroll" scroll-x="{{true}}">
+        <view class="flex">
+          <view 
+            class="horizontal-book-item" 
+            wx:for="{{popularBooks}}" 
+            wx:key="book.id"
+            bindtap="onTapBook"
+            data-id="{{item.book.id}}"
+          >
+            <view class="book-cover-horizontal bg-primary">
+              <text class="book-cover-text-small">{{item.book.title}}</text>
+            </view>
+            <view class="book-info-horizontal">
+              <text class="book-title-small">{{item.book.title}}</text>
+              <text class="price">{{item.book.suggested_price}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
