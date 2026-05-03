@@ -121,6 +121,36 @@ Page({
     })
   },
 
+  onTapMyBooks() {
+    if (!this.data.isLoggedIn) {
+      this.onTapLogin()
+      return
+    }
+    wx.navigateTo({
+      url: `/pages/book/list/list?owner_id=${this.data.userInfo.id}`
+    })
+  },
+
+  onTapMyTransactions() {
+    if (!this.data.isLoggedIn) {
+      this.onTapLogin()
+      return
+    }
+    wx.switchTab({
+      url: '/pages/transaction/list/list'
+    })
+  },
+
+  onTapCourseBooks() {
+    if (!this.data.isLoggedIn) {
+      this.onTapLogin()
+      return
+    }
+    wx.navigateTo({
+      url: '/pages/book/list/list?filter=course'
+    })
+  },
+
   onRefresh() {
     if (this.data.isLoggedIn) {
       this.loadData()

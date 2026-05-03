@@ -2,27 +2,84 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 40rpx;
+  padding: 0;
   box-sizing: border-box;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
 }
 
 .login-header {
-  flex: 1;
+  position: relative;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60rpx 0;
+  padding: 60rpx 40rpx 80rpx;
+  overflow: hidden;
+}
+
+.decoration-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.decoration-circle-1 {
+  width: 300rpx;
+  height: 300rpx;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  top: -100rpx;
+  left: -100rpx;
+  filter: blur(40rpx);
+}
+
+.decoration-circle-2 {
+  width: 200rpx;
+  height: 200rpx;
+  background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+  top: 40rpx;
+  right: -60rpx;
+  filter: blur(30rpx);
+}
+
+.decoration-circle-3 {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  bottom: 0;
+  left: 40rpx;
+  filter: blur(30rpx);
+}
+
+.logo-wrapper {
+  position: relative;
+  margin-bottom: 32rpx;
 }
 
 .logo {
+  position: relative;
   width: 160rpx;
   height: 160rpx;
-  border-radius: 50%;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  border-radius: 44rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30rpx;
+  z-index: 2;
+  box-shadow: 0 20rpx 40rpx rgba(102, 126, 234, 0.3);
+}
+
+.logo-glow {
+  position: absolute;
+  width: 180rpx;
+  height: 180rpx;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  border-radius: 52rpx;
+  top: -10rpx;
+  left: -10rpx;
+  opacity: 0.3;
+  filter: blur(20rpx);
+  z-index: 1;
 }
 
 .logo-text {
@@ -30,47 +87,138 @@
 }
 
 .app-name {
-  font-size: 40rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 16rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 12rpx;
+  letter-spacing: 2rpx;
 }
 
 .app-slogan {
   font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 24rpx;
+}
+
+.quote-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border: 1rpx solid rgba(102, 126, 234, 0.15);
+  border-radius: 28rpx;
+  padding: 20rpx 32rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+
+.quote-decoration-circle-small {
+  position: absolute;
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-radius: 50%;
+  top: -20rpx;
+  right: 20rpx;
+}
+
+.quote-text {
+  font-size: 24rpx;
+  color: #667EEA;
+  font-style: italic;
+  font-weight: 500;
 }
 
 .login-features {
-  background-color: #fff;
-  border-radius: 16rpx;
-  padding: 30rpx;
+  padding: 0 32rpx;
   margin-bottom: 40rpx;
 }
 
-.feature-item {
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-title-wrapper {
   display: flex;
-  align-items: center;
-  padding: 20rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  align-items: flex-start;
 }
 
-.feature-item:last-child {
-  border-bottom: none;
+.section-decoration {
+  width: 6rpx;
+  height: 40rpx;
+  background: linear-gradient(180deg, #667EEA 0%, #764BA2 100%);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
 }
 
-.feature-icon {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 50%;
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 40rpx;
+  display: block;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.features-grid {
+  display: flex;
+}
+
+.feature-card {
+  flex: 1;
+  background: #fff;
+  padding: 24rpx;
+}
+
+.card-primary {
+  border-left: 4rpx solid #667EEA;
+}
+
+.card-success {
+  border-left: 4rpx solid #22c55e;
+}
+
+.card-warning {
+  border-left: 4rpx solid #f59e0b;
+}
+
+.card-danger {
+  border-left: 4rpx solid #ef4444;
+}
+
+.feature-icon-wrapper {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 24rpx;
+  margin-bottom: 16rpx;
 }
 
-.feature-icon text {
+.bg-primary-light {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+}
+
+.bg-success-light {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+}
+
+.bg-warning-light {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%);
+}
+
+.bg-danger-light {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+}
+
+.feature-icon {
   font-size: 36rpx;
-  color: #fff;
 }
 
 .feature-info {
@@ -78,24 +226,29 @@
 }
 
 .feature-title {
-  font-size: 30rpx;
-  font-weight: 500;
-  color: #333;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1a1a2e;
   display: block;
+  margin-bottom: 6rpx;
 }
 
 .feature-desc {
-  font-size: 24rpx;
-  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #94a3b8;
   display: block;
+  line-height: 1.5;
 }
 
 .login-footer {
+  padding: 0 32rpx;
   padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
 }
 
 .agreement-section {
-  margin-bottom: 30rpx;
+  background: #fff;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
 }
 
 .agreement-label {
@@ -104,17 +257,65 @@
 }
 
 .agreement-label checkbox {
-  margin-right: 12rpx;
+  margin-right: 16rpx;
   transform: scale(0.9);
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.agreement-text-wrapper {
+  flex: 1;
+  line-height: 1.6;
 }
 
 .agreement-text {
   font-size: 24rpx;
-  color: #666;
-  line-height: 1.6;
+  color: #64748b;
+}
+
+.agreement-link {
+  font-size: 24rpx;
+  color: #667EEA;
+  font-weight: 500;
+}
+
+.login-btn {
+  border-radius: 28rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.btn-glow {
+  box-shadow: 0 16rpx 32rpx rgba(102, 126, 234, 0.35);
 }
 
 .login-tip {
+  text-align: center;
   margin-top: 20rpx;
   font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.mt {
+  margin-top: 16rpx;
 }

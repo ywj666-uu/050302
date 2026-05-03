@@ -1,75 +1,111 @@
 <view class="container login-container">
-  <view class="login-header text-center">
-    <view class="logo bg-primary">
-      <text class="logo-text">📚</text>
+  <view class="login-header">
+    <view class="decoration-circle decoration-circle-1"></view>
+    <view class="decoration-circle decoration-circle-2"></view>
+    <view class="decoration-circle decoration-circle-3"></view>
+    
+    <view class="logo-wrapper">
+      <view class="logo">
+        <text class="logo-text">📚</text>
+      </view>
+      <view class="logo-glow"></view>
     </view>
-    <view class="app-name">校园二手书</view>
-    <view class="app-slogan text-muted">让教材循环利用更高效</view>
+    
+    <text class="app-name">校园二手书</text>
+    <text class="app-slogan">让教材循环利用更高效</text>
+    
+    <view class="quote-card">
+      <view class="quote-decoration-circle-small"></view>
+      <text class="quote-text">" 每一本书都值得被再读一次 "</text>
+    </view>
   </view>
 
   <view class="login-features">
-    <view class="feature-item">
-      <view class="feature-icon bg-primary">
-        <text>🔍</text>
-      </view>
-      <view class="feature-info">
-        <text class="feature-title">智能OCR识别</text>
-        <text class="feature-desc text-muted">自动识别书名、ISBN、版本</text>
-      </view>
-    </view>
-    <view class="feature-item">
-      <view class="feature-icon bg-success">
-        <text>🎯</text>
-      </view>
-      <view class="feature-info">
-        <text class="feature-title">智能匹配</text>
-        <text class="feature-desc text-muted">匹配同专业低年级学生需求</text>
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <view class="section-decoration"></view>
+        <view>
+          <text class="section-title">核心功能</text>
+          <text class="section-subtitle">智能化让流转更简单</text>
+        </view>
       </view>
     </view>
-    <view class="feature-item">
-      <view class="feature-icon bg-warning">
-        <text>💰</text>
+    
+    <view class="features-grid">
+      <view class="feature-card card card-primary" style="margin-right: 16rpx;">
+        <view class="feature-icon-wrapper bg-primary-light">
+          <text class="feature-icon">🔍</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">智能OCR识别</text>
+          <text class="feature-desc">自动识别书名、ISBN、版本</text>
+        </view>
       </view>
-      <view class="feature-info">
-        <text class="feature-title">智能定价</text>
-        <text class="feature-desc text-muted">结合新旧程度和原价定价</text>
+      
+      <view class="feature-card card card-success">
+        <view class="feature-icon-wrapper bg-success-light">
+          <text class="feature-icon">🎯</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">智能匹配</text>
+          <text class="feature-desc">匹配同专业低年级学生需求</text>
+        </view>
       </view>
     </view>
-    <view class="feature-item">
-      <view class="feature-icon bg-danger">
-        <text>📦</text>
+    
+    <view class="features-grid mt">
+      <view class="feature-card card card-warning" style="margin-right: 16rpx;">
+        <view class="feature-icon-wrapper bg-warning-light">
+          <text class="feature-icon">💰</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">智能定价</text>
+          <text class="feature-desc">结合新旧程度和原价定价</text>
+        </view>
       </view>
-      <view class="feature-info">
-        <text class="feature-title">无接触交接</text>
-        <text class="feature-desc text-muted">校园快递柜安全便捷</text>
+      
+      <view class="feature-card card card-danger">
+        <view class="feature-icon-wrapper bg-danger-light">
+          <text class="feature-icon">📦</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">无接触交接</text>
+          <text class="feature-desc">校园快递柜安全便捷</text>
+        </view>
       </view>
     </view>
   </view>
 
   <view class="login-footer">
-    <view class="agreement-section">
-      <checkbox-group bindchange="onAgreementChange">
-        <label class="agreement-label">
-          <checkbox value="agreed" checked="{{agreementChecked}}" color="#2196F3"/>
+    <view class="agreement-section card">
+      <label class="agreement-label">
+        <checkbox-group bindchange="onAgreementChange">
+          <checkbox value="agreed" checked="{{agreementChecked}}" color="#667EEA"/>
+        </checkbox-group>
+        <view class="agreement-text-wrapper">
           <text class="agreement-text">
             我已阅读并同意
-            <text class="text-primary">《用户协议》</text>
-            和
-            <text class="text-primary">《隐私政策》</text>
           </text>
-        </label>
-      </checkbox-group>
+          <text class="agreement-link">《用户协议》</text>
+          <text class="agreement-text">和</text>
+          <text class="agreement-link">《隐私政策》</text>
+        </view>
+      </label>
     </view>
 
     <button 
-      class="btn {{agreementChecked ? 'btn-primary' : 'btn-disabled'}} btn-large" 
+      class="btn {{agreementChecked ? 'btn-primary btn-glow' : 'btn-disabled'}} btn-block btn-large login-btn" 
       bindtap="onTapLogin"
       disabled="{{loading || !agreementChecked}}"
     >
-      {{loading ? '登录中...' : '微信一键登录'}}
+      <view wx:if="{{!loading}}" class="btn-content">
+        <text class="btn-icon">💬</text>
+        <text class="btn-text">微信一键登录</text>
+      </view>
+      <text wx:else class="btn-text">登录中...</text>
     </button>
 
-    <view class="login-tip text-center text-muted mt">
+    <view class="login-tip">
       <text>登录即表示您同意以上协议</text>
     </view>
   </view>
