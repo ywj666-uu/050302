@@ -1,0 +1,263 @@
+<view class="container">
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <icon type="search" size="20" color="#A0AEC0" class="search-icon"/>
+      <input 
+        class="search-input" 
+        placeholder="搜索书籍、ISBN、作者..." 
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindconfirm="onTapSearch"
+      />
+    </view>
+  </view>
+
+  <view wx:if="{{!isLoggedIn}}" class="login-prompt card card-badge">
+    <view class="text-center">
+      <view class="avatar-placeholder bg-primary mb">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <text class="h4 text-700 mb-sm">开启你的闲置教材流转之旅</text>
+      <text class="body-small text-muted mb">登录后享受智能匹配、推荐等更多功能</text>
+      <view class="btn btn-primary btn-small" bindtap="onTapLogin">
+        微信一键登录
+      </view>
+    </view>
+  </view>
+
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots="{{true}}" 
+      autoplay="{{true}}" 
+      interval="{{3500}}" 
+      duration="{{600}}"
+      indicator-color="rgba(255,255,255,0.4)"
+      indicator-active-color="#fff"
+    >
+      <swiper-item wx:for="{{bannerList}}" wx:key="id">
+        <view class="banner-item bg-primary">
+          <view class="quote-decoration-circle"></view>
+          <view class="quote-decoration-circle-small"></view>
+          <view class="banner-content">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">让教材循环利用更高效</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="quick-actions">
+    <view class="actions-grid">
+      <view class="action-item action-item-large" bindtap="onTapUpload">
+        <view class="action-card action-card-primary">
+          <view class="action-icon-wrapper action-icon-wrapper-primary">
+            <text class="icon-text">+</text>
+          </view>
+          <view class="action-info">
+            <text class="action-title">发布闲置书籍</text>
+            <text class="action-desc">OCR智能识别，一键发布</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="action-item" bindtap="onTapMyBooks">
+        <view class="action-card action-card-success">
+          <view class="action-icon-wrapper action-icon-wrapper-success">
+            <text class="icon-text">📚</text>
+          </view>
+          <view class="action-info">
+            <text class="action-title">我的书籍</text>
+            <text class="action-desc">管理发布</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="action-item">
+        <view class="action-card action-card-warning">
+          <view class="action-icon-wrapper action-icon-wrapper-warning">
+            <text class="icon-text">📦</text>
+          </view>
+          <view class="action-info">
+            <text class="action-title">快递柜</text>
+            <text class="action-desc">无接触交接</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="action-item" bindtap="onTapMyTransactions">
+        <view class="action-card action-card-danger">
+          <view class="action-icon-wrapper action-icon-wrapper-danger">
+            <text class="icon-text">💳</text>
+          </view>
+          <view class="action-info">
+            <text class="action-title">我的交易</text>
+            <text class="action-desc">查看进度</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isLoggedIn && loading}}" class="loading">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:if="{{isLoggedIn && !loading}}">
+    
+    <view wx:if="{{userInfo && userInfo.credit_score}}" class="stats-quote">
+      <view class="quote-card">
+        <view class="quote-decoration-circle"></view>
+        <view class="quote-decoration-circle-small"></view>
+        <view class="quote-content">
+          <text class="quote-title">我的信用分</text>
+          <view class="flex flex-between align-center mt-sm">
+            <text class="quote-highlight">{{userInfo.credit_score}}</text>
+            <text class="tag tag-success-solid">信用良好</text>
+          </view>
+          <text class="quote-subtitle mt-sm">高信用用户优先匹配优质书籍</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{courseBooks.length > 0}}" class="course-section">
+      <view class="section-header">
+        <view class="section-title-wrapper">
+          <view class="section-decoration"></view>
+          <text class="section-title">课程教材</text>
+        </view>
+        <text class="section-more" bindtap="onTapCourseBooks">全部</text>
+      </view>
+      
+      <view class="book-masonry">
+        <view 
+          class="book-card-wrapper book-card-wrapper-large" 
+          wx:if="{{courseBooks.length > 0}}"
+          bindtap="onTapBook"
+          data-id="{{courseBooks[0].book.id}}"
+        >
+          <view class="book-card book-card-large">
+            <view class="book-cover-wrapper">
+              <view class="book-badge" wx:if="{{courseBooks[0].is_required}}">
+                <text class="badge-required">必修</text>
+              </view>
+              <view class="book-cover bg-primary">
+                <text class="book-cover-text">{{courseBooks[0].book.title}}</text>
+              </view>
+            </view>
+            <view class="book-info">
+              <text class="book-title">{{courseBooks[0].book.title}}</text>
+              <text class="book-author">{{courseBooks[0].book.author}}</text>
+              <text class="book-reason" wx:if="{{courseBooks[0].course}}">课程: {{courseBooks[0].course.name}}</text>
+              <view class="book-price-row">
+                <text class="price">{{courseBooks[0].book.suggested_price}}</text>
+                <text class="original-price">{{courseBooks[0].book.original_price}}</text>
+                <text class="savings-tag" wx:if="{{courseBooks[0].book.original_price}}">省{{(1 - courseBooks[0].book.suggested_price / courseBooks[0].book.original_price) * 100 | round:0}}%</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <view 
+          class="book-card-wrapper" 
+          wx:for="{{courseBooks.slice(1)}}" 
+          wx:key="book.id"
+          wx:if="{{index < 3}}"
+          bindtap="onTapBook"
+          data-id="{{item.book.id}}"
+        >
+          <view class="book-card">
+            <view class="book-cover-wrapper">
+              <view class="book-badge" wx:if="{{item.is_required}}">
+                <text class="badge-required">必修</text>
+              </view>
+              <view wx:else class="book-badge">
+                <text class="badge-optional">选修</text>
+              </view>
+              <view class="book-cover bg-primary">
+                <text class="book-cover-text">{{item.book.title}}</text>
+              </view>
+            </view>
+            <view class="book-info">
+              <text class="book-title">{{item.book.title}}</text>
+              <text class="book-author">{{item.book.author}}</text>
+              <view class="book-price-row">
+                <text class="price">{{item.book.suggested_price}}</text>
+                <text class="original-price">{{item.book.original_price}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{recommendations.length > 0}}" class="book-list-section">
+      <view class="section-header">
+        <view class="section-title-wrapper">
+          <view class="section-decoration"></view>
+          <text class="section-title">为你推荐</text>
+        </view>
+        <text class="section-more">更多</text>
+      </view>
+      
+      <view class="book-list">
+        <view 
+          class="book-list-item" 
+          wx:for="{{recommendations}}" 
+          wx:key="book.id"
+          wx:if="{{index < 4}}"
+          bindtap="onTapBook"
+          data-id="{{item.book.id}}"
+        >
+          <view class="book-cover-small bg-primary">
+            <text class="book-cover-text-small">{{item.book.title}}</text>
+          </view>
+          <view class="book-info-small">
+            <text class="book-title">{{item.book.title}}</text>
+            <text class="book-desc">{{item.reason}}</text>
+            <view class="book-list-price">
+              <text class="price price-small">{{item.book.suggested_price}}</text>
+              <text class="original-price">{{item.book.original_price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{popularBooks.length > 0}}" class="horizontal-section">
+      <view class="section-header">
+        <view class="section-title-wrapper">
+          <view class="section-decoration"></view>
+          <text class="section-title">热门书籍</text>
+        </view>
+        <text class="section-more">更多</text>
+      </view>
+      
+      <scroll-view class="horizontal-scroll" scroll-x="{{true}}">
+        <view 
+          class="horizontal-book-item" 
+          wx:for="{{popularBooks}}" 
+          wx:key="book.id"
+          bindtap="onTapBook"
+          data-id="{{item.book.id}}"
+        >
+          <view class="book-card-horizontal">
+            <view class="book-cover-horizontal bg-primary">
+              <text class="book-cover-text">{{item.book.title}}</text>
+            </view>
+            <view class="book-info-horizontal">
+              <text class="book-title-small">{{item.book.title}}</text>
+              <view class="flex flex-between align-center mt-sm">
+                <text class="price price-small">{{item.book.suggested_price}}</text>
+                <text class="tag tag-primary tag-small">热门</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>
