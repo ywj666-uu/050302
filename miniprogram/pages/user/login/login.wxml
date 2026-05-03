@@ -1,0 +1,76 @@
+<view class="container login-container">
+  <view class="login-header text-center">
+    <view class="logo bg-primary">
+      <text class="logo-text">📚</text>
+    </view>
+    <view class="app-name">校园二手书</view>
+    <view class="app-slogan text-muted">让教材循环利用更高效</view>
+  </view>
+
+  <view class="login-features">
+    <view class="feature-item">
+      <view class="feature-icon bg-primary">
+        <text>🔍</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-title">智能OCR识别</text>
+        <text class="feature-desc text-muted">自动识别书名、ISBN、版本</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon bg-success">
+        <text>🎯</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-title">智能匹配</text>
+        <text class="feature-desc text-muted">匹配同专业低年级学生需求</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon bg-warning">
+        <text>💰</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-title">智能定价</text>
+        <text class="feature-desc text-muted">结合新旧程度和原价定价</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon bg-danger">
+        <text>📦</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-title">无接触交接</text>
+        <text class="feature-desc text-muted">校园快递柜安全便捷</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <view class="agreement-section">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agreed" checked="{{agreementChecked}}" color="#2196F3"/>
+          <text class="agreement-text">
+            我已阅读并同意
+            <text class="text-primary">《用户协议》</text>
+            和
+            <text class="text-primary">《隐私政策》</text>
+          </text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <button 
+      class="btn {{agreementChecked ? 'btn-primary' : 'btn-disabled'}} btn-large" 
+      bindtap="onTapLogin"
+      disabled="{{loading || !agreementChecked}}"
+    >
+      {{loading ? '登录中...' : '微信一键登录'}}
+    </button>
+
+    <view class="login-tip text-center text-muted mt">
+      <text>登录即表示您同意以上协议</text>
+    </view>
+  </view>
+</view>

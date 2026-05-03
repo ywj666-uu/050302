@@ -1,0 +1,231 @@
+.search-bar {
+  margin-bottom: 20rpx;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+}
+
+.search-icon {
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.login-prompt {
+  margin-bottom: 20rpx;
+}
+
+.banner-section {
+  margin-bottom: 20rpx;
+}
+
+.banner-swiper {
+  height: 300rpx;
+}
+
+.banner-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+}
+
+.banner-title {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.quick-actions {
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  width: 25%;
+  padding: 20rpx 0;
+}
+
+.action-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.icon-text {
+  color: #fff;
+  font-size: 36rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.section {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.book-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.book-item {
+  width: 48%;
+  margin-right: 4%;
+  margin-bottom: 24rpx;
+}
+
+.book-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+.book-cover {
+  width: 100%;
+  height: 240rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.book-cover-text {
+  color: #fff;
+  font-size: 24rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.book-info {
+  margin-top: 12rpx;
+}
+
+.book-title {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.book-author {
+  font-size: 22rpx;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.book-list {
+  margin-top: 20rpx;
+}
+
+.book-list-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.book-list-item:last-child {
+  border-bottom: none;
+}
+
+.book-cover-small {
+  width: 120rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx;
+  box-sizing: border-box;
+}
+
+.book-cover-text-small {
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.book-info-small {
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-desc {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.horizontal-scroll {
+  white-space: nowrap;
+  margin-top: 20rpx;
+}
+
+.horizontal-book-item {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 24rpx;
+}
+
+.horizontal-book-item:last-child {
+  margin-right: 0;
+}
+
+.book-cover-horizontal {
+  width: 200rpx;
+  height: 260rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+.book-info-horizontal {
+  margin-top: 12rpx;
+}
+
+.book-title-small {
+  font-size: 24rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
